@@ -446,21 +446,21 @@ function MainSignInContext({
             <div className="flex flex-col gap-8 pb-4 text-center align-middle items-center">
                 <GoogleSignIn onLoad={handleGoogleScriptLoad} />
                 {/* <div id="g_id_signin" /> */}
-                <Button
-                    variant="outline"
-                    className="w-[300px] p-8 flex gap-2 items-center justify-center rounded-lg font-bold"
-                    onClick={handleGoogleSignIn}
-                    disabled={
-                        isLoading ||
-                        !data?.google ||
-                        !data?.google.client_id ||
-                        !data?.google.redirect_uri
-                    }
-                >
-                    {isLoading ? (
-                        <Spinner className="h-6 w-6" />
-                    ) : (
-                        <button className={`${styles.gsiMaterialButton}`}>
+                {isLoading ? (
+                    <Spinner className="h-6 w-6" />
+                ) : (
+                    <Button
+                        asChild
+                        variant="outline"
+                        className="w-[300px] p-8 flex gap-2 items-center justify-center rounded-lg font-bold"
+                        disabled={
+                            isLoading ||
+                            !data?.google ||
+                            !data?.google.client_id ||
+                            !data?.google.redirect_uri
+                        }
+                    >
+                        <button onClick={handleGoogleSignIn} className={`${styles.gsiMaterialButton}`}>
                             <div className={styles.gsiMaterialButtonState}></div>
                             <div className={styles.gsiMaterialButtonContentWrapper}>
                                 <div
@@ -493,9 +493,9 @@ function MainSignInContext({
                                 </div>
                             </div>
                         </button>
-                    )}
-                    Continue with Google
-                </Button>
+                    </Button>
+                )}
+                {!isLoading && "Continue with Google"}
 
                 <Button
                     variant="outline"
