@@ -33,9 +33,13 @@ function PopUpContent(props: LoginPopupProps) {
         <Card className="rounded-lg p-6 flex flex-col items-center justify-between gap-8 md:w-fit border-none md:flex-row md:z-30 md:shadow-lg">
             {!props.isMobileWidth && <KhojLogo className="w-12 h-auto" />}
             <div className="flex flex-col items-start justify-center gap-8 md:gap-2">
-                <CardHeader className="p-0 text-xl font-bold">Welcome to Khoj!</CardHeader>
+                <CardHeader className="p-0 text-xl font-bold">
+                    {/* [教育智能体] 修改标题：从 Khoj 欢迎语改为教育智能体欢迎语 */}
+                    欢迎使用教育智能助手
+                </CardHeader>
                 <CardDescription>
-                    Sign in to get started with Khoj, your AI research assistant.
+                    {/* [教育智能体] 修改描述：改为面向教师的智能教学辅助描述 */}
+                    登录后开启智能教学辅助
                 </CardDescription>
             </div>
             <Button
@@ -43,7 +47,8 @@ function PopUpContent(props: LoginPopupProps) {
                 className="p-6 text-lg"
                 onClick={() => props.setShowLoginPrompt(true)}
             >
-                Get started for free
+                {/* [教育智能体] 修改按钮文字：改为中文登录按钮 */}
+                立即登录
             </Button>
         </Card>
     );

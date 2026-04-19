@@ -262,19 +262,24 @@ function EmailSignInContext({
                 <ArrowLeft className="h-6 w-6" />
             </Button>
             <div>
-                <div className="text-center font-bold text-xl">Get started with Khoj</div>
+                <div className="text-center font-bold text-xl">
+                    {/* [教育智能体] 修改邮箱登录页标题 */}
+                    开始使用教育智能助手
+                </div>
             </div>
             <div className="text-center text-sm text-muted-foreground">
+                {/* [教育智能体] 修改邮箱说明文字：改为中文 */}
                 {checkEmail
                     ? recheckEmail
-                        ? `A new link has been sent to ${email}.`
-                        : `A one time sign in code has been sent to ${email}.`
-                    : "You will receive a sign-in code on the email address you provide below"}
+                        ? `新链接已发送到 ${email}`
+                        : `验证码已发送到 ${email}`
+                    : "请输入邮箱，我们将发送登录验证码"}
             </div>
-            {!checkEmail && (
+            {/* [教育智能体] 修改邮箱输入框占位符 */}
+                    {!checkEmail && (
                 <div className="flex items-center justify-center gap-4 text-muted-foreground flex-col">
                     <Input
-                        placeholder="Email"
+                        placeholder="请输入邮箱地址"
                         className="p-6 w-[300px] mx-auto rounded-lg"
                         disabled={checkEmail}
                         value={email}
@@ -293,7 +298,8 @@ function EmailSignInContext({
                         disabled={checkEmail}
                     >
                         <PaperPlaneTilt className="h-6 w-6 mr-2 font-bold" />
-                        {checkEmail ? "Check your email" : "Send sign in code"}
+                        {/* [教育智能体] 修改按钮文字 */}
+                        {checkEmail ? "查看邮箱" : "发送验证码"}
                     </Button>
                     {sendEmailError && <div className="text-red-500 text-sm">{sendEmailError}</div>}
                 </div>
@@ -338,7 +344,8 @@ function EmailSignInContext({
                         onClick={handleMagicLinkSignIn}
                     >
                         <ArrowsClockwise className="h-6 w-6 mr-2 text-gray-500" />
-                        Resend email
+                        {/* [教育智能体] 修改按钮文字 */}
+                        重新发送邮件
                     </Button>
                     <LineVertical className="h-6 w-6 hidden md:block opacity-50" />
                     <Button
@@ -351,7 +358,8 @@ function EmailSignInContext({
                         }}
                     >
                         <PencilSimple className="h-6 w-6 mr-2 text-gray-500" />
-                        Use a different email
+                        {/* [教育智能体] 修改按钮文字 */}
+                        使用其他邮箱
                     </Button>
                 </div>
             )}
@@ -374,29 +382,9 @@ function MainSignInContext({
     setUseEmailSignIn: (useEmailSignIn: boolean) => void;
     isMobileWidth: boolean;
 }) {
-    const plugin = useRef(Autoplay({ delay: 4000, stopOnInteraction: true }));
-    const [showArrows, setShowArrows] = useState(false);
-
-    const tips = [
-        {
-            src: "https://assets.khoj.dev/sign_in_demos/research_mode.gif",
-            alt: "Research tip",
-            description: "Simplify Deep Work",
-        },
-        {
-            src: "https://assets.khoj.dev/sign_in_demos/custom_agents.gif",
-            alt: "Personalize tip",
-            description: "Personalize your AI",
-        },
-        {
-            src: "https://assets.khoj.dev/sign_in_demos/docment_questions.gif",
-            alt: "Document tip",
-            description: "Ask Anything",
-        },
-    ];
-
     return (
         <div className="flex flex-col gap-4 p-4 md:p-0">
+            {/* [教育智能体] 暂时隐藏轮播图
             {!isMobileWidth && (
                 <Carousel
                     plugins={[plugin.current]}
@@ -438,14 +426,17 @@ function MainSignInContext({
                     )}
                 </Carousel>
             )}
+            */}
             <div className="flex flex-col gap-4 text-center p-2">
                 <div className="text-center font-bold text-xl">
-                    Sign in to unlock your second brain
+                    {/* [教育智能体] 修改登录标题：改为面向教师的试题分析平台登录提示 */}
+                    登录到试题分析平台
                 </div>
             </div>
             <div className="flex flex-col gap-8 pb-4 text-center align-middle items-center">
+                {/* [教育智能体] 暂时隐藏 Google 登录按钮，保留代码便于以后恢复 */}
+                {/*
                 <GoogleSignIn onLoad={handleGoogleScriptLoad} />
-                {/* <div id="g_id_signin" /> */}
                 {isLoading ? (
                     <Spinner className="h-6 w-6" />
                 ) : (
@@ -496,6 +487,7 @@ function MainSignInContext({
                     </Button>
                 )}
                 {!isLoading && "Continue with Google"}
+                */}
 
                 <Button
                     variant="outline"
@@ -505,14 +497,18 @@ function MainSignInContext({
                     }}
                 >
                     <PaperPlaneTilt className="h-6 w-6" />
-                    Continue with Email
+                    {/* [教育智能体] 修改按钮文字：改为中文邮箱登录 */}
+                    使用邮箱登录
                 </Button>
             </div>
+            {/* [教育智能体] 暂时隐藏服务条款，保留代码便于以后恢复 */}
+            {/*
             <div className="text-center text-muted-foreground text-sm mb-[20px]">
                 By logging in, you agree to our{" "}
                 <Link href="https://khoj.dev/terms-of-service">Terms of Service</Link>. See{" "}
                 <Link href="https://khoj.dev/privacy-policy">Privacy Policy</Link>.
             </div>
+            */}
         </div>
     );
 }
