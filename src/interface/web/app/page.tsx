@@ -226,19 +226,30 @@ function ChatBodyData(props: ChatBodyDataProps) {
         // Get today's day
         const today = new Date();
         const day = today.getDay();
+        /* [教育智能体] 修改时间问候语：改为中文 */
         const timeOfDay =
             today.getHours() >= 17 || today.getHours() < 4
-                ? "evening"
+                ? "晚上好"
                 : today.getHours() >= 12
-                  ? "afternoon"
-                  : "morning";
+                  ? "下午好"
+                  : "早上好";
         const nameSuffix = props.userConfig?.given_name ? `, ${props.userConfig?.given_name}` : "";
+        /* [教育智能体] 修改问候语：改为教育相关的问候语 */
         const greetings = [
-            `What would you like to get done${nameSuffix}?`,
-            `Hey${nameSuffix}! How can I help?`,
-            `Good ${timeOfDay}${nameSuffix}! What's on your mind?`,
-            `Ready to breeze through ${["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][day]}?`,
-            `Let's navigate your ${["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][day]} workload`,
+            /* [教育智能体] 修改问候语：修复 nameSuffix 为空时标点符号错误 */
+            nameSuffix
+                ? `${nameSuffix}，今天想分析什么试题？`
+                : `今天想分析什么试题？`,
+            nameSuffix
+                ? `${nameSuffix}！有什么需要帮忙的？`
+                : `有什么需要帮忙的吗？`,
+            nameSuffix
+                ? `${timeOfDay}${nameSuffix}！今天想做什么？`
+                : `${timeOfDay}！今天想做什么？`,
+            nameSuffix
+                ? `${nameSuffix}，准备好开始学习了吗？`
+                : `准备好开始学习了吗？`,
+            `让我们开始今天的教学工作`,
         ];
         const greeting = greetings[Math.floor(Math.random() * greetings.length)];
         setGreeting(greeting);
@@ -457,8 +468,9 @@ function ChatBodyData(props: ChatBodyDataProps) {
                                         <ArrowsVertical className="h-5 w-5" />
                                     )}
                                     {selectedAgent
-                                        ? `${agents?.find((agent) => agent.slug === selectedAgent)?.name ?? "Khoj"}`
-                                        : "Select Agent"}
+                                        /* [教育智能体] 修改默认 Agent 名称 */
+                                        ? `${agents?.find((agent) => agent.slug === selectedAgent)?.name ?? "教育助手"}`
+                                        : "选择助手"}
                                 </Button>
                             </DropdownMenuTrigger>
                             <DropdownMenuContent align="end" className="overflow-y-scroll max-h-96">
@@ -482,7 +494,9 @@ function ChatBodyData(props: ChatBodyDataProps) {
                                             chatInputRef.current?.focus();
                                         }}
                                     >
-                                        {getIconFromIconName("Lightbulb", "orange")} Khoj
+                                        {getIconFromIconName("Lightbulb", "orange")}
+                                        {/* [教育智能体] 修改默认 Agent 显示名称 */}
+                                        教育助手
                                     </DropdownMenuItem>
                                 )}
                             </DropdownMenuContent>
@@ -577,11 +591,14 @@ export default function Home() {
                             <KhojLogoType className="h-auto w-16" />
                         </Link>
                     ) : (
-                        <h2 className="text-lg">Ask Anything</h2>
+                        <h2 className="text-lg">
+                        {/* [教育智能体] 修改页面标题 */}
+                        试题分析助手
+                    </h2>
                     )}
                 </header>
                 <div className={`${styles.main} ${styles.chatLayout}`}>
-                    <title>Khoj AI - Your Second Brain</title>
+                    <title>教育智能助手 - 医学教学试题分析</title>
                     <div className={`${styles.chatBox}`}>
                         <div className={`${styles.chatBoxBody}`}>
                             {!authenticationLoading && (
